@@ -1,0 +1,27 @@
+[build]
+  publish = "public"
+  command = ""
+
+[functions]
+  included_files = ["api/_lib/dados/**"]
+  external_node_modules = ["@neondatabase/serverless"]
+
+# Páginas de projeto sem arquivo pré-gerado caem no modelo
+[[redirects]]
+  from = "/projetos/*"
+  to = "/projeto.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains"
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, stale-while-revalidate=86400"

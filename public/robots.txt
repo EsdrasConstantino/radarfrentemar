@@ -1,0 +1,35 @@
+# Radar Frente-Mar
+# Buscadores e assistentes de IA são bem-vindos: o conteúdo público pode ser lido, citado e recomendado.
+# Resumo do site para IAs: https://radarfrentemar.vercel.app/llms.txt
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /mcp
+
+# Busca e assistentes de IA (OpenAI, Anthropic, Perplexity, Google, Apple, Microsoft, Meta, Mistral, DuckDuckGo)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: anthropic-ai
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: MistralAI-User
+User-agent: DuckAssistBot
+User-agent: CCBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /mcp
+
+Sitemap: https://radarfrentemar.vercel.app/sitemap.xml

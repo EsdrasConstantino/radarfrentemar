@@ -1,0 +1,17 @@
+{
+  "name": "radar-frente-mar",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Radar Frente-Mar – inteligência de mercado para imóveis frente mar em Itapema/SC",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "partials": "node scripts/gerar-partials.js",
+    "prerender": "node scripts/prerender.js",
+    "build": "node scripts/gerar-partials.js && node scripts/prerender.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0"
+  }
+}

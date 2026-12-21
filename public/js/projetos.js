@@ -1,0 +1,73 @@
+// Projetos que moram no Radar Frente-Mar.
+// Cada um tem uma seção na home e uma página própria em /projetos/<slug>.
+// A copy vem das páginas oficiais de cada projeto (links em `url`).
+// Fotos de drone da orla de Itapema (acervo do Radar).
+
+window.PROJETOS = [
+  {
+    slug: 'radar-avalia',
+    numero: '01',
+    nome: 'Radar Avalia',
+    icone: 'avalia',
+    marca: 'Radar Frente-Mar',
+    local: 'Meia Praia · Itapema - SC',
+    chamada: 'Quanto vale o seu frente-mar hoje?',
+    resumo: 'Uma estimativa indicativa feita a partir de comparáveis do seu próprio edifício.',
+    botao: 'Avaliar meu frente-mar',
+    url: 'https://radarfrentemar.com.br/avalia',
+    cta: 'Pedir minha avaliação',
+    acao: 'Avaliar meu imóvel',
+    img: '/img/orla/avalia.jpg',
+    destaque: { k: 'Estimativa indicativa', v: 'Meia Praia · Itapema - SC' },
+    fatos: [
+      ['mar', 'Apartamentos frente-mar da Meia Praia'],
+      ['ref', 'Comparáveis do seu próprio edifício'],
+      ['pessoa', 'Revisão humana antes do resultado'],
+    ],
+    aviso: 'Estimativa indicativa. Não substitui laudo, PTAM ou avaliação técnica formal.',
+  },
+  {
+    slug: 'lar-perfeito',
+    numero: '02',
+    nome: 'Lar Perfeito',
+    icone: 'lar',
+    marca: 'DR Imobiliária',
+    local: 'Temporada 26/27',
+    chamada: 'A sua casa ainda acompanha o seu momento?',
+    resumo: 'A DR, Discutindo a Relação, é uma conversa franca com a casa onde você mora hoje. São oito afirmações, e as respostas viram um índice da sua satisfação com a casa atual.',
+    botao: 'Fazer a DR da minha casa',
+    url: 'https://sepia-match.vercel.app/dr-imobiliaria',
+    cta: 'Começar a DR',
+    acao: 'Fazer a DR da casa',
+    img: '/img/orla/lar-perfeito.jpg',
+    destaque: { k: '8 afirmações', v: 'Poucos minutos' },
+    fatos: [
+      ['tempo', 'Oito afirmações, respondidas em poucos minutos'],
+      ['sigilo', 'Sem corretor do outro lado e sem compromisso'],
+      ['contato', 'Você só é contatado se solicitar e autorizar'],
+    ],
+    aviso: 'O índice mede a sua satisfação com a casa atual. Não é uma avaliação técnica do imóvel.',
+  },
+  {
+    slug: 'diagnostico-imovel-certo',
+    numero: '03',
+    nome: 'Diagnóstico do Imóvel Certo',
+    icone: 'diag',
+    marca: 'Sépia Match',
+    local: 'Itapema e Porto Belo · SC',
+    chamada: 'Qual imóvel combina com a forma como você quer morar?',
+    resumo: 'Dez perguntas sobre orçamento, espaço e localização. No fim, você vê os imóveis de Itapema e Porto Belo que mais se aproximam das suas respostas.',
+    botao: 'Ver imóveis para mim',
+    url: 'https://sepia-match.vercel.app/diagnostico-do-imovel-certo',
+    cta: 'Descobrir meus imóveis',
+    acao: 'Fazer meu diagnóstico',
+    img: '/img/orla/diagnostico.jpg',
+    destaque: { k: 'Teste de afinidade imobiliária', v: 'Itapema e Porto Belo · SC' },
+    fatos: [
+      ['lista', 'Dez perguntas rápidas'],
+      ['filtro', 'Orçamento, espaço e localização'],
+      ['match', 'Imóveis reais, ordenados pela afinidade com as suas respostas'],
+    ],
+    aviso: 'Gratuito e sem compromisso.',
+  },
+];

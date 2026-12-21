@@ -1,0 +1,7 @@
+.claude
+data
+server.js
+gtm
+node_modules
+scripts
+.env*
