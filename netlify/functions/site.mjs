@@ -7,6 +7,7 @@ import mcp from '../../api/mcp.js';
 import llms from '../../api/llms.js';
 import anuncios from '../../api/anuncios.js';
 import leads from '../../api/leads.js';
+import "@neondatabase/serverless"; // garante o driver do banco no pacote
 
 process.env.PRODUCAO = '1';
 

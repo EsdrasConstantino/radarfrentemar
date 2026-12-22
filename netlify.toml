@@ -3,8 +3,8 @@
   command = ""
 
 [functions]
+  node_bundler = "esbuild"
   included_files = ["api/_lib/dados/**"]
-  external_node_modules = ["@neondatabase/serverless"]
 
 # Páginas de projeto sem arquivo pré-gerado caem no modelo
 [[redirects]]
