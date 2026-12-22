@@ -348,37 +348,37 @@
           <fieldset class="step">
             <legend class="step__title">Qual é o seu imóvel?</legend>
             <div class="form__grid">
-              <label class="f"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-predio"/></svg> Edifício *</span><input enterkeyhint="next" name="edificio" required maxlength="160" placeholder="Nome do empreendimento" /></label>
+              <label class="f f--m-full"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-predio"/></svg> Edifício *</span><input enterkeyhint="next" name="edificio" required maxlength="160" placeholder="Nome do empreendimento" /></label>
               <label class="f"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-predio"/></svg> Torre ou bloco</span><input enterkeyhint="next" name="torre" maxlength="40" placeholder="Ex.: Torre Sul" /></label>
               <label class="f"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg> Unidade</span><input enterkeyhint="next" name="unidade" maxlength="20" placeholder="Ex.: 1201" /></label>
-              <label class="f"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-predio"/></svg> Andar</span><input enterkeyhint="next" name="andar" type="number" inputmode="numeric" min="0" max="200" placeholder="Ex.: 13" /></label>
+              <label class="f f--m-full"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-predio"/></svg> Andar</span><input enterkeyhint="next" name="andar" inputmode="numeric" pattern="[0-9]*" data-num="0-200" maxlength="3" autocomplete="off" placeholder="Ex.: 13" /></label>
             </div>
           </fieldset>
           <fieldset class="step" hidden>
             <legend class="step__title">Como ele é?</legend>
             <div class="form__grid">
-              <label class="f"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-area"/></svg> Área privativa (m²) *</span><input enterkeyhint="next" name="area" type="number" inputmode="decimal" min="15" max="5000" placeholder="Ex.: 198" step=".01" required /></label>
+              <label class="f"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-area"/></svg> Área (m²) *</span><input enterkeyhint="next" name="area" inputmode="decimal" data-num="15-5000" data-decimal maxlength="7" placeholder="Privativa, ex.: 198" required autocomplete="off" /></label>
               <label class="f"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-suite"/></svg> Suítes *</span><select enterkeyhint="next" name="suites" required><option value="">Selecione</option><option>Nenhuma</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6 ou mais</option><option>Não sei informar</option></select></label>
-              <label class="f"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-suite"/></svg> Dormitórios</span><input enterkeyhint="next" name="dormitorios" type="number" inputmode="numeric" min="0" max="30" placeholder="Ex.: 4" /></label>
-              <label class="f"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-vaga"/></svg> Vagas</span><input enterkeyhint="next" name="vagas" type="number" inputmode="numeric" min="0" max="30" placeholder="Ex.: 3" /></label>
-              <label class="f"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg> Vista</span><select enterkeyhint="next" name="vista"><option value="">Selecione</option><option>Frontal para o mar</option><option>Lateral para o mar</option><option>Sem vista para o mar</option></select></label>
+              <label class="f"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-suite"/></svg> Dormitórios</span><input enterkeyhint="next" name="dormitorios" inputmode="numeric" pattern="[0-9]*" data-num="0-30" maxlength="2" autocomplete="off" placeholder="Ex.: 4" /></label>
+              <label class="f"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-vaga"/></svg> Vagas</span><input enterkeyhint="next" name="vagas" inputmode="numeric" pattern="[0-9]*" data-num="0-30" maxlength="2" autocomplete="off" placeholder="Ex.: 3" /></label>
+              <label class="f f--m-full"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg> Vista</span><select enterkeyhint="next" name="vista"><option value="">Selecione</option><option>Frontal para o mar</option><option>Lateral para o mar</option><option>Sem vista para o mar</option></select></label>
             </div>
           </fieldset>
           <fieldset class="step" hidden>
             <legend class="step__title">Em que estado está?</legend>
             <div class="form__grid">
-              <label class="f"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-predio"/></svg> Uso</span><select enterkeyhint="next" name="uso"><option value="">Selecione</option><option>Novo, nunca habitado</option><option>Usado</option></select></label>
-              <label class="f"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-predio"/></svg> Conservação</span><select enterkeyhint="next" name="conservacao"><option value="">Selecione</option><option>Original bem conservado</option><option>Original com desgaste</option><option>Parcialmente reformado</option><option>Totalmente reformado</option><option>Precisa de reforma</option></select></label>
-              <label class="f"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-predio"/></svg> Mobília</span><select enterkeyhint="next" name="mobilia"><option value="">Selecione</option><option>Sem mobília</option><option>Móveis fixos</option><option>Parcialmente mobiliado</option><option>Totalmente mobiliado</option><option>Finamente mobiliado e decorado</option></select></label>
-              <label class="f"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-valor"/></svg> Valor pretendido</span><input enterkeyhint="next" name="valor" inputmode="numeric" placeholder="R$" id="valor" /></label>
+              <label class="f f--m-full"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-predio"/></svg> Uso</span><select enterkeyhint="next" name="uso"><option value="">Selecione</option><option>Novo, nunca habitado</option><option>Usado</option></select></label>
+              <label class="f f--m-full"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-predio"/></svg> Conservação</span><select enterkeyhint="next" name="conservacao"><option value="">Selecione</option><option>Original bem conservado</option><option>Original com desgaste</option><option>Parcialmente reformado</option><option>Totalmente reformado</option><option>Precisa de reforma</option></select></label>
+              <label class="f f--m-full"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-predio"/></svg> Mobília</span><select enterkeyhint="next" name="mobilia"><option value="">Selecione</option><option>Sem mobília</option><option>Móveis fixos</option><option>Parcialmente mobiliado</option><option>Totalmente mobiliado</option><option>Finamente mobiliado e decorado</option></select></label>
+              <label class="f f--m-full"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-valor"/></svg> Valor pretendido</span><input enterkeyhint="next" name="valor" inputmode="numeric" placeholder="R$" id="valor" autocomplete="off" /></label>
             </div>
           </fieldset>
           <fieldset class="step" hidden>
             <legend class="step__title">Como falamos com você?</legend>
             <div class="form__grid">
-              <label class="f"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pessoa"/></svg> Seu nome *</span><input enterkeyhint="next" name="nome" required autocomplete="name" /></label>
-              <label class="f"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-celular"/></svg> WhatsApp *</span><input enterkeyhint="next" name="whatsapp" type="tel" required inputmode="tel" placeholder="(47) 9 0000-0000" autocomplete="tel" /></label>
-              <label class="f"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-externo"/></svg> E-mail *</span><input enterkeyhint="send" name="email" type="email" required autocomplete="email" /></label>
+              <label class="f f--m-full"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pessoa"/></svg> Seu nome *</span><input enterkeyhint="next" name="nome" required autocomplete="name" /></label>
+              <label class="f f--m-full"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-celular"/></svg> WhatsApp *</span><input enterkeyhint="next" name="whatsapp" type="tel" required inputmode="tel" placeholder="(47) 99999-9999" maxlength="16" autocomplete="tel" /></label>
+              <label class="f f--m-full"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-externo"/></svg> E-mail *</span><input enterkeyhint="send" name="email" type="email" required autocomplete="email" /></label>
             </div>
           </fieldset>
           <label class="hp" aria-hidden="true">Empresa <input name="empresa" tabindex="-1" autocomplete="off" /></label>

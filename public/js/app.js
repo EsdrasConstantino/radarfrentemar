@@ -189,6 +189,7 @@
     $('#wiz-count').textContent = `Etapa ${i + 1} de ${etapas.length}`;
     $('#wiz-bar').style.width = `${((i + 1) / etapas.length) * 100}%`;
     $('#wiz-avancar').textContent = i === etapas.length - 1 ? 'Enviar dados' : 'Continuar';
+    form.classList.toggle('is-last', i === etapas.length - 1);
     msg.textContent = '';
     msg.className = 'form__msg';
   };
@@ -208,10 +209,64 @@
     if (!ruins.length) return true;
     msg.textContent = 'Confira os campos destacados.';
     msg.className = 'form__msg is-error';
-    ruins[0].focus();
+    if (!toque) ruins[0].focus();
     ruins[0].closest('.f').scrollIntoView({ block: 'center', behavior: 'smooth' });
     return false;
   };
+  // Campos numéricos: só aceitam dígitos (a área aceita uma vírgula com até 2 casas).
+  form.querySelectorAll('[data-num]').forEach((el) => {
+    const [min, max] = el.dataset.num.split('-').map(Number);
+    el.addEventListener('input', () => {
+      let v = el.value.replace(/\./g, ',');
+      if ('decimal' in el.dataset) {
+        const [int, ...dec] = v.replace(/[^\d,]/g, '').split(',');
+        v = dec.length ? `${int},${dec.join('').slice(0, 2)}` : int;
+      } else v = v.replace(/\D/g, '');
+      if (v !== el.value) el.value = v;
+      const n = Number(v.replace(',', '.'));
+      el.setCustomValidity(v && (Number.isNaN(n) || n < min || n > max) ? `Use um número entre ${min} e ${max}.` : '');
+    });
+  });
+  // WhatsApp: só números, no formato (47) 99999-9999. Com +, aceita número de outro país.
+  const wa = form.elements.whatsapp;
+  wa.addEventListener('input', () => {
+    if (wa.value.trim().startsWith('+')) { wa.value = '+' + wa.value.replace(/\D/g, '').slice(0, 15); return; }
+    const d = wa.value.replace(/\D/g, '').slice(0, 11);
+    wa.value = d.length <= 2 ? d : `(${d.slice(0, 2)}) ${d.length <= 6 ? d.slice(2) : `${d.slice(2, d.length - 4)}-${d.slice(-4)}`}`;
+  });
+  // Enter vai para o próximo campo da etapa; no último, avança.
+  form.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
+    const campos = [...etapas[etapa].querySelectorAll('input, select')];
+    const prox = campos[campos.indexOf(e.target) + 1];
+    if (prox) { e.preventDefault(); prox.focus(); }
+  });
+  // Celular: o pop-up acompanha a área visível quando o teclado sobe, e o campo em foco fica à vista.
+  // Rola o pop-up até o campo, descontando a barra fixa dos botões.
+  const mostrar = (campo, suave) => {
+    const painel = form.closest('.modal__panel');
+    if (!painel || !campo) return;
+    painel.style.scrollPaddingBottom = `${$('.wiz__nav', form).offsetHeight + 12}px`;
+    campo.closest('.f').scrollIntoView({ block: 'nearest', behavior: suave ? 'smooth' : 'auto' });
+  };
+  const vv = window.visualViewport;
+  if (vv) {
+    const raiz = document.documentElement.style;
+    const ajusta = () => {
+      raiz.setProperty('--vvh', `${Math.min(vv.height, window.innerHeight)}px`);
+      raiz.setProperty('--vvt', `${vv.offsetTop}px`);
+      document.body.classList.toggle('teclado', window.innerHeight - vv.height > 120);
+      const ativo = document.activeElement;
+      if (toque && form.contains(ativo) && ativo.matches('input, select')) mostrar(ativo);
+    };
+    vv.addEventListener('resize', ajusta);
+    vv.addEventListener('scroll', ajusta);
+    ajusta();
+  }
+  form.addEventListener('focusin', (e) => {
+    if (!toque || !e.target.matches('input, select')) return;
+    setTimeout(() => mostrar(e.target, true), 300);
+  });
   $('#form-modal')?.addEventListener('close', () => { if (form.classList.contains('is-done')) { form.classList.remove('is-done'); waBtn.hidden = true; irPara(0); } });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
