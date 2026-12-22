@@ -348,7 +348,7 @@
           <fieldset class="step">
             <legend class="step__title">Qual é o seu imóvel?</legend>
             <div class="form__grid">
-              <label class="f"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-predio"/></svg> Edifício *</span><input autofocus name="edificio" required list="lista-predios" placeholder="Nome do empreendimento" /></label>
+              <label class="f"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-predio"/></svg> Edifício *</span><input autofocus name="edificio" required maxlength="160" placeholder="Nome do empreendimento" /></label>
               <label class="f"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-predio"/></svg> Torre ou bloco</span><input name="torre" maxlength="40" placeholder="Ex.: Torre Sul" /></label>
               <label class="f"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg> Unidade</span><input name="unidade" maxlength="20" placeholder="Ex.: 1201" /></label>
               <label class="f"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-predio"/></svg> Andar</span><input name="andar" type="number" min="0" max="200" placeholder="Ex.: 13" /></label>
@@ -381,7 +381,6 @@
               <label class="f"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-externo"/></svg> E-mail *</span><input name="email" type="email" required autocomplete="email" /></label>
             </div>
           </fieldset>
-          <datalist id="lista-predios"></datalist>
           <label class="hp" aria-hidden="true">Empresa <input name="empresa" tabindex="-1" autocomplete="off" /></label>
           <div class="wiz__nav">
             <button class="btn wiz__back" type="button" id="wiz-voltar" hidden>Voltar</button>

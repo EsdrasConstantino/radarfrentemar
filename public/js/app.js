@@ -147,7 +147,6 @@
       if (modal.open) return;
       modal.showModal();
       window.radarTrack?.('form_open', { form_name: 'anunciar_imovel' });
-      carregarPredios();
       document.body.classList.add('modal-open');
       requestAnimationFrame(() => modal.classList.add('is-open'));
     };
@@ -166,16 +165,6 @@
     modal.addEventListener('cancel', (e) => { e.preventDefault(); fechar(); });
     $('.modal__close', modal).addEventListener('click', fechar);
     modal.addEventListener('click', (e) => { if (e.target === modal) fechar(); });
-  }
-
-  // Sugestões de edifício frente-mar da Meia Praia. Sem a lista, o campo segue como texto livre.
-  let prediosPedidos = false;
-  function carregarPredios() {
-    if (prediosPedidos) return;
-    prediosPedidos = true;
-    fetch('/js/predios.json').then((r) => r.json()).then((nomes) => {
-      $('#lista-predios').append(...nomes.map((n) => new Option(n, n)));
-    }).catch(() => {});
   }
 
   const form = $('#form-anuncio');

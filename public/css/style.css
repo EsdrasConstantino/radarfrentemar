@@ -149,7 +149,9 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
 .f span { font-size: 10px; line-height: 1.5; letter-spacing: .25em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
 .f input, .f select { width: 100%; padding: 12px 0; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .25); border-radius: 0; background: transparent; font: 300 16px var(--font); color: var(--white); outline: none; transition: border-color .3s; }
 .f input::placeholder { color: rgba(255, 255, 255, .35); }
-.f select option { color: var(--ink); }
+.modal { color-scheme: dark; }
+.f select { cursor: pointer; }
+.f select option { color: var(--white); background: var(--navy); }
 .f input:focus, .f select:focus { border-color: var(--champ); }
 .f.is-error input, .f.is-error select { border-color: var(--champ); }
 .sell .btn--blue { background: transparent; border-color: rgba(255, 255, 255, .6); }
