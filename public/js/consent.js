@@ -71,7 +71,7 @@
 
   // Ferramentas (links que levam às ferramentas do Radar)
   const FERRAMENTAS = [
-    { re: /radarfrentemar\.com\.br\/avalia/, nome: 'Radar Avalia' },
+    { re: /^\/#avaliar$/, nome: 'Radar Avalia' },
     { re: /sepia-match\.vercel\.app\/dr-imobiliaria/, nome: 'Lar Perfeito' },
     { re: /sepia-match\.vercel\.app\/diagnostico-do-imovel-certo/, nome: 'Diagnóstico do Imóvel Certo' },
   ];

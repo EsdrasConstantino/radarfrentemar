@@ -37,7 +37,7 @@ const FAQ = [
   ['Quem está à frente do Radar Frente-Mar?',
     'Os corretores de imóveis Esdras Constantino (CRECI-SC 76848) e Caroline Moscon (CRECI-SC 71995). Eles acompanham de perto a evolução do mercado frente-mar da Meia Praia e oferecem uma assessoria personalizada, fundamentada em conhecimento, precisão e discrição.'],
   ['Quanto vale o meu apartamento frente-mar na Meia Praia?',
-    'O Radar Avalia faz uma estimativa indicativa do valor do seu apartamento a partir de comparáveis do seu próprio edifício. É uma estimativa: não substitui laudo, PTAM ou avaliação técnica formal. Para pedir, acesse radarfrentemar.com.br/avalia.'],
+    'O Radar Avalia faz uma estimativa indicativa do valor do seu apartamento a partir de comparáveis do seu próprio edifício. É uma estimativa: não substitui laudo, PTAM ou avaliação técnica formal. Para pedir, use o formulário em radarfrentemar.com.br/#avaliar.'],
   ['Preço pedido é o mesmo que preço de venda?',
     'Não. O preço pedido é o valor do anúncio, o que o proprietário ou a incorporadora pede. Ele não informa por quanto a unidade será vendida. No Radar, preço pedido e preço de venda ficam em camadas separadas, e todo valor citado diz qual dos dois é e de quando é o dado.'],
   ['Qual a diferença entre frente-mar, quadra-mar e vista-mar?',
@@ -129,7 +129,7 @@ const projetosHTML = P.map((p, k) => `
             <p class="lead">${esc(p.resumo)}</p>
             <ul class="rows">${p.fatos.map(([i, f]) => `<li>${ICON(i)}<span>${esc(f)}</span></li>`).join('')}</ul>
             <div class="proj__btns">
-              <a class="btn btn--blue" href="${p.url}" target="_blank" rel="noopener">${esc(p.botao)} ${ICON('externo')}</a>
+              <a class="btn btn--blue" href="${p.url}"${p.url.startsWith('/') ? '' : ' target="_blank" rel="noopener"'}>${esc(p.botao)} ${ICON('externo')}</a>
               <a class="proj__more" href="/projetos/${p.slug}">Como funciona ${ICON('direita')}</a>
             </div>
           </div>
@@ -203,7 +203,7 @@ for (const p of P) {
       },
       {
         '@type': 'Service', '@id': `${url}#servico`, name: p.nome, description: p.resumo,
-        serviceType: p.destaque.k, areaServed: p.local, url: p.url,
+        serviceType: p.destaque.k, areaServed: p.local, url: new URL(p.url, BASE).href,
         provider: p.marca === 'Radar Frente-Mar' ? { '@id': ORG } : { '@type': 'Organization', name: p.marca },
         isRelatedTo: { '@id': ORG },
         disclaimer: p.aviso,
@@ -230,6 +230,7 @@ for (const p of P) {
     .replace('</head>', `  ${ld(jsonld)}\n</head>`)
     .replace(/(<(\w+)([^>]*?) data-p="(\w+)"([^>]*)>)(<\/\2>)/g, (m, abre, tag, a, k, b, fecha) => `${abre}${esc(campos[k] ?? '')}${fecha}`)
     .replace(/data-p-href="(\w+)"/g, (m, k) => `href="${esc(campos[k])}" data-p-href="${k}"`)
+    .replace(/(href="\/[^"]*" data-p-href="url") target="_blank" rel="noopener"/g, '$1')
     .replace('<div id="p-icone"></div>', `<div id="p-icone">${ICON(p.icone, 'ic--lg')}</div>`)
     .replace('<div class="phero__media reveal" id="p-media">', `<div class="phero__media reveal" id="p-media" role="img" aria-label="${esc(p.nome)}" style="background-image:url('${p.img}')">`)
     .replace('<div class="pindex" id="p-outros"></div>', `<div class="pindex" id="p-outros">${outros}</div>`);

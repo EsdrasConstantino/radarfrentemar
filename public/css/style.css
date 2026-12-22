@@ -133,6 +133,17 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
 .sell__copy .h2 { color: var(--white); }
 .sell__copy .lead { margin: 24px auto 0; color: rgba(255, 255, 255, .7); }
 .form__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 40px; margin-bottom: 56px; }
+.wiz { margin-bottom: 32px; }
+.wiz__count { margin: 0 0 10px; font-size: 10px; letter-spacing: .25em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
+.wiz__bar { height: 2px; background: rgba(255, 255, 255, .15); }
+.wiz__bar i { display: block; width: 25%; height: 100%; background: var(--champ); transition: width .3s; }
+.step { min-width: 0; margin: 0; padding: 0; border: 0; }
+.step__title { margin: 0 0 28px; padding: 0; font: 300 18px var(--font); }
+.step .form__grid { margin-bottom: 40px; }
+.wiz__nav { display: flex; gap: 12px; }
+.wiz__back { flex: none; background: transparent; border-color: rgba(255, 255, 255, .25); color: var(--white); }
+.wiz__back[hidden], .step[hidden] { display: none; }
+.form.is-done .wiz, .form.is-done .step, .form.is-done .wiz__nav, .form.is-done .form__legal { display: none; }
 .f { display: flex; flex-direction: column; gap: 4px; }
 .f--full { grid-column: 1 / -1; }
 .f span { font-size: 10px; line-height: 1.5; letter-spacing: .25em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }

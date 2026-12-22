@@ -183,7 +183,7 @@ ${html}
           <div class="post__cta">
             <p class="post__side-title">Tem um frente-mar na Meia Praia?</p>
             <p>Estimativa indicativa com comparáveis do seu próprio edifício.</p>
-            <a class="btn btn--blue btn--block" href="https://radarfrentemar.com.br/avalia" target="_blank" rel="noopener">${ICON('avalia')} Avaliar meu frente-mar</a>
+            <a class="btn btn--blue btn--block" href="/#avaliar">${ICON('avalia')} Avaliar meu frente-mar</a>
             <a class="btn btn--ghost btn--block" href="${WA}?text=${encodeURIComponent(`Olá! Li o artigo "${p.titulo}" no site do Radar.`)}" target="_blank" rel="noopener" data-track="whatsapp">${ICON('wa')} Falar no WhatsApp</a>
           </div>
         </aside>

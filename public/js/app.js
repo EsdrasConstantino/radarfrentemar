@@ -28,7 +28,7 @@
             <p class="lead">${p.resumo}</p>
             <ul class="rows">${p.fatos.map(([i, f]) => `<li>${ICON(i)}<span>${f}</span></li>`).join('')}</ul>
             <div class="proj__btns">
-              <a class="btn btn--blue" href="${p.url}" target="_blank" rel="noopener">${p.botao} ${ICON('externo')}</a>
+              <a class="btn btn--blue" href="${p.url}"${p.url.startsWith('/') ? '' : ' target="_blank" rel="noopener"'}>${p.botao} ${ICON('externo')}</a>
               <a class="proj__more" href="/projetos/${p.slug}">Como funciona ${ICON('direita')}</a>
             </div>
           </div>
@@ -143,26 +143,38 @@
   const abrir = $('#abrir-form');
   if (modal && abrir) {
     const fechar = () => { modal.classList.remove('is-open'); setTimeout(() => modal.close(), 300); };
-    abrir.addEventListener('click', () => {
+    const abrirModal = () => {
+      if (modal.open) return;
       modal.showModal();
       window.radarTrack?.('form_open', { form_name: 'anunciar_imovel' });
       carregarPredios();
       document.body.classList.add('modal-open');
       requestAnimationFrame(() => modal.classList.add('is-open'));
+    };
+    abrir.addEventListener('click', abrirModal);
+    // "Avaliar meu frente-mar" e o endereço /#avaliar abrem o mesmo formulário.
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('a[href="/#avaliar"]')) return;
+      e.preventDefault();
+      abrirModal();
     });
+    const abrirPeloEndereco = () => { if (location.hash === '#avaliar') abrirModal(); };
+    window.addEventListener('hashchange', abrirPeloEndereco);
+    setTimeout(abrirPeloEndereco);
+    modal.addEventListener('close', () => { if (location.hash === '#avaliar') history.replaceState(null, '', location.pathname + location.search); });
     modal.addEventListener('close', () => { modal.classList.remove('is-open'); document.body.classList.remove('modal-open'); });
     modal.addEventListener('cancel', (e) => { e.preventDefault(); fechar(); });
     $('.modal__close', modal).addEventListener('click', fechar);
     modal.addEventListener('click', (e) => { if (e.target === modal) fechar(); });
   }
 
-  // Sugestões de edifício: mesma lista do Radar Avalia. Sem ela, o campo segue como texto livre.
+  // Sugestões de edifício frente-mar da Meia Praia. Sem a lista, o campo segue como texto livre.
   let prediosPedidos = false;
   function carregarPredios() {
     if (prediosPedidos) return;
     prediosPedidos = true;
-    fetch('/api/predios').then((r) => r.json()).then(({ buildings = [] }) => {
-      $('#lista-predios').append(...buildings.map((b) => new Option(b.name, b.name)));
+    fetch('/js/predios.json').then((r) => r.json()).then((nomes) => {
+      $('#lista-predios').append(...nomes.map((n) => new Option(n, n)));
     }).catch(() => {});
   }
 
@@ -176,16 +188,41 @@
     if (UTM.some((k) => q.get(k))) sessionStorage.setItem('radar_utm', JSON.stringify(Object.fromEntries(UTM.filter((k) => q.get(k)).map((k) => [k, q.get(k)]))));
   } catch {}
   const utm = () => { try { return JSON.parse(sessionStorage.getItem('radar_utm')) || {}; } catch { return {}; } };
+  // Formulário em etapas
+  const etapas = [...form.querySelectorAll('.step')];
+  const voltar = $('#wiz-voltar');
+  let etapa = 0;
+  const irPara = (i) => {
+    etapa = i;
+    etapas.forEach((el, k) => { el.hidden = k !== i; });
+    voltar.hidden = i === 0;
+    $('#wiz-count').textContent = `Etapa ${i + 1} de ${etapas.length}`;
+    $('#wiz-bar').style.width = `${((i + 1) / etapas.length) * 100}%`;
+    $('#wiz-avancar').textContent = i === etapas.length - 1 ? 'Enviar dados' : 'Continuar';
+    msg.textContent = '';
+    msg.className = 'form__msg';
+  };
+  const focar = () => etapas[etapa].querySelector('input, select').focus();
+  voltar.addEventListener('click', () => { irPara(etapa - 1); focar(); });
+  const etapaValida = () => {
+    const ruins = [...etapas[etapa].querySelectorAll('input, select')].filter((el) => {
+      const bad = (el.required && !el.value.trim()) || !el.checkValidity();
+      el.closest('.f').classList.toggle('is-error', bad);
+      return bad;
+    });
+    if (!ruins.length) return true;
+    msg.textContent = 'Confira os campos destacados.';
+    msg.className = 'form__msg is-error';
+    ruins[0].focus();
+    return false;
+  };
+  $('#form-modal')?.addEventListener('close', () => { if (form.classList.contains('is-done')) { form.classList.remove('is-done'); waBtn.hidden = true; irPara(0); } });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     msg.className = 'form__msg';
-    let ok = true;
-    ['nome', 'whatsapp', 'email', 'edificio', 'suites', 'area'].forEach((n) => {
-      const bad = !form.elements[n].value.trim() || !form.elements[n].checkValidity();
-      form.elements[n].closest('.f').classList.toggle('is-error', bad);
-      if (bad) ok = false;
-    });
-    if (!ok) { msg.textContent = 'Confira os campos destacados.'; msg.classList.add('is-error'); return; }
+    if (!etapaValida()) return;
+    msg.textContent = '';
+    if (etapa < etapas.length - 1) { irPara(etapa + 1); focar(); return; }
     const btn = form.querySelector('button[type=submit]');
     waBtn.hidden = true;
     btn.disabled = true;
@@ -196,6 +233,7 @@
       if (!r.ok) { if (r.status === 422 && j.erro) { msg.textContent = j.erro; msg.classList.add('is-error'); return; } throw new Error(j.erro); }
       window.radarTrack?.('generate_lead', { form_name: 'anunciar_imovel', lead_id: j.protocolo, has_building: !!dados.edificio, has_price: !!dados.valor });
       form.reset();
+      form.classList.add('is-done');
       msg.textContent = `Recebemos os dados do seu imóvel. Protocolo ${j.protocolo}. Retornamos pelo WhatsApp informado.`;
       msg.classList.add('is-ok');
       const texto = [`Olá! Enviei os dados do meu imóvel pelo site (protocolo ${j.protocolo}).`, `Nome: ${dados.nome}`, dados.edificio && `Edifício: ${dados.edificio}`, dados.valor && `Valor pretendido: ${dados.valor}`].filter(Boolean).join('\n');

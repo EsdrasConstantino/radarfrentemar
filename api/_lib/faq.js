@@ -10,7 +10,7 @@ module.exports = { FAQ: [
   ],
   [
     "Quanto vale o meu apartamento frente-mar na Meia Praia?",
-    "O Radar Avalia faz uma estimativa indicativa do valor do seu apartamento a partir de comparáveis do seu próprio edifício. É uma estimativa: não substitui laudo, PTAM ou avaliação técnica formal. Para pedir, acesse radarfrentemar.com.br/avalia."
+    "O Radar Avalia faz uma estimativa indicativa do valor do seu apartamento a partir de comparáveis do seu próprio edifício. É uma estimativa: não substitui laudo, PTAM ou avaliação técnica formal. Para pedir, use o formulário em radarfrentemar.com.br/#avaliar."
   ],
   [
     "Preço pedido é o mesmo que preço de venda?",

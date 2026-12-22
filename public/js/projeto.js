@@ -25,7 +25,7 @@
     destaqueV: p.destaque.v,
   };
   $$('[data-p]').forEach((el) => { el.textContent = campos[el.dataset.p] ?? ''; });
-  $$('[data-p-href]').forEach((el) => { el.href = campos[el.dataset.pHref]; });
+  $$('[data-p-href]').forEach((el) => { el.href = campos[el.dataset.pHref]; if (el.getAttribute('href').startsWith('/')) el.removeAttribute('target'); });
   $('#p-icone').innerHTML = ICON(p.icone, 'ic--lg');
   $('#p-media').style.backgroundImage = `url('${p.img}')`;
 

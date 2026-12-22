@@ -14,7 +14,7 @@ window.PROJETOS = [
     chamada: 'Quanto vale o seu frente-mar hoje?',
     resumo: 'Uma estimativa indicativa feita a partir de comparáveis do seu próprio edifício.',
     botao: 'Avaliar meu frente-mar',
-    url: 'https://radarfrentemar.com.br/avalia',
+    url: '/#avaliar',
     cta: 'Pedir minha avaliação',
     acao: 'Avaliar meu imóvel',
     img: '/img/orla/avalia.jpg',

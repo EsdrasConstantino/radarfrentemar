@@ -47,7 +47,7 @@ module.exports = async (req, res) => {
     '',
     '## Ferramentas',
     '',
-    ...P.map((p) => `- [${p.nome}](${BASE}/projetos/${p.slug}): ${p.resumo} ${p.aviso} Acesso direto: ${p.url}`),
+    ...P.map((p) => `- [${p.nome}](${BASE}/projetos/${p.slug}): ${p.resumo} ${p.aviso} Acesso direto: ${new URL(p.url, BASE).href}`),
     '',
     '## Imóveis em destaque',
     '',

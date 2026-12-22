@@ -6,48 +6,16 @@
   node_bundler = "esbuild"
   included_files = ["api/_lib/dados/**"]
 
-# Radar Avalia: continua no projeto antigo da Netlify, repassado por este site
+# Endereço antigo da avaliação: abre o formulário do site
 [[redirects]]
   from = "/avalia"
-  to = "https://radar-frente-mar-avalia.netlify.app/avalia"
-  status = 200
-  force = true
+  to = "/#avaliar"
+  status = 302
 
 [[redirects]]
   from = "/avalia/*"
-  to = "https://radar-frente-mar-avalia.netlify.app/avalia/:splat"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/avalia.js"
-  to = "https://radar-frente-mar-avalia.netlify.app/avalia.js"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/radar-brand.css"
-  to = "https://radar-frente-mar-avalia.netlify.app/radar-brand.css"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/esdras-carol.png"
-  to = "https://radar-frente-mar-avalia.netlify.app/esdras-carol.png"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/api/pedido"
-  to = "https://radar-frente-mar-avalia.netlify.app/api/pedido"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/api/predios"
-  to = "https://radar-frente-mar-avalia.netlify.app/api/predios"
-  status = 200
-  force = true
+  to = "/#avaliar"
+  status = 302
 
 # Páginas de projeto sem arquivo pré-gerado caem no modelo
 [[redirects]]
