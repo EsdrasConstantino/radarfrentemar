@@ -55,4 +55,4 @@ No GA4, marque `generate_lead` e `ferramenta_click` como **eventos principais (c
 ## 6. Recomendado depois
 
 - API de Conversões da Meta (servidor) e conversões otimizadas do Google Ads, para não depender só do navegador.
-- Se usar domínio próprio, atualize `canonical`, `sitemap.xml` e `robots.txt` (hoje apontam para radarfrentemar.vercel.app).
+- Se o domínio mudar, atualize `canonical`, `sitemap.xml` e `robots.txt` (hoje apontam para radarfrentemar.com.br).

@@ -8,7 +8,7 @@ const path = require('path');
 const vm = require('vm');
 
 const PUB = path.join(__dirname, '..', 'public');
-const BASE = 'https://radarfrentemar.vercel.app';
+const BASE = 'https://radarfrentemar.com.br';
 const ORG = `${BASE}/#org`;
 
 const ctx = { window: {} };

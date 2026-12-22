@@ -61,4 +61,5 @@ export default async (request) => {
 
 export const config = {
   path: ['/api/*', '/blog', '/blog/*', '/leads', '/llms.txt', '/llms-full.txt', '/sitemap.xml', '/mcp', '/mcp/*'],
+  excludedPath: ['/api/pedido', '/api/predios'], // são do Radar Avalia (ver netlify.toml)
 };

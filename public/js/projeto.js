@@ -10,12 +10,12 @@
   document.title = p.marca === 'Radar Frente-Mar' ? `${p.nome} | Radar Frente-Mar` : `${p.nome} · ${p.marca} | Radar Frente-Mar`;
 
   const canon = document.getElementById('canonical');
-  if (canon) canon.href = `https://radarfrentemar.vercel.app/projetos/${p.slug}`;
+  if (canon) canon.href = `https://radarfrentemar.com.br/projetos/${p.slug}`;
   const meta = (sel, v) => { const m = document.querySelector(sel); if (m) m.setAttribute('content', v); };
   meta('meta[name=description]', `${p.nome}: ${p.resumo}`);
   meta('meta[property="og:title"]', document.title);
   meta('meta[property="og:description"]', p.resumo);
-  meta('meta[property="og:url"]', `https://radarfrentemar.vercel.app/projetos/${p.slug}`);
+  meta('meta[property="og:url"]', `https://radarfrentemar.com.br/projetos/${p.slug}`);
 
   const campos = {
     ...p,

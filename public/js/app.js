@@ -146,6 +146,7 @@
     abrir.addEventListener('click', () => {
       modal.showModal();
       window.radarTrack?.('form_open', { form_name: 'anunciar_imovel' });
+      carregarPredios();
       document.body.classList.add('modal-open');
       requestAnimationFrame(() => modal.classList.add('is-open'));
     });
@@ -153,6 +154,16 @@
     modal.addEventListener('cancel', (e) => { e.preventDefault(); fechar(); });
     $('.modal__close', modal).addEventListener('click', fechar);
     modal.addEventListener('click', (e) => { if (e.target === modal) fechar(); });
+  }
+
+  // Sugestões de edifício: mesma lista do Radar Avalia. Sem ela, o campo segue como texto livre.
+  let prediosPedidos = false;
+  function carregarPredios() {
+    if (prediosPedidos) return;
+    prediosPedidos = true;
+    fetch('/api/predios').then((r) => r.json()).then(({ buildings = [] }) => {
+      $('#lista-predios').append(...buildings.map((b) => new Option(b.name, b.name)));
+    }).catch(() => {});
   }
 
   const form = $('#form-anuncio');
@@ -169,12 +180,12 @@
     e.preventDefault();
     msg.className = 'form__msg';
     let ok = true;
-    ['nome', 'whatsapp'].forEach((n) => {
-      const bad = !form.elements[n].value.trim();
+    ['nome', 'whatsapp', 'email', 'edificio', 'suites', 'area'].forEach((n) => {
+      const bad = !form.elements[n].value.trim() || !form.elements[n].checkValidity();
       form.elements[n].closest('.f').classList.toggle('is-error', bad);
       if (bad) ok = false;
     });
-    if (!ok) { msg.textContent = 'Preencha o nome e o WhatsApp.'; msg.classList.add('is-error'); return; }
+    if (!ok) { msg.textContent = 'Confira os campos destacados.'; msg.classList.add('is-error'); return; }
     const btn = form.querySelector('button[type=submit]');
     waBtn.hidden = true;
     btn.disabled = true;

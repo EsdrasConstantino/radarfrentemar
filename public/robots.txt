@@ -1,6 +1,6 @@
 # Radar Frente-Mar
 # Buscadores e assistentes de IA são bem-vindos: o conteúdo público pode ser lido, citado e recomendado.
-# Resumo do site para IAs: https://radarfrentemar.vercel.app/llms.txt
+# Resumo do site para IAs: https://radarfrentemar.com.br/llms.txt
 
 User-agent: *
 Allow: /
@@ -32,4 +32,4 @@ Allow: /llms-full.txt
 Disallow: /api/
 Disallow: /mcp
 
-Sitemap: https://radarfrentemar.vercel.app/sitemap.xml
+Sitemap: https://radarfrentemar.com.br/sitemap.xml

@@ -140,7 +140,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
 .f input::placeholder { color: rgba(255, 255, 255, .35); }
 .f select option { color: var(--ink); }
 .f input:focus, .f select:focus { border-color: var(--champ); }
-.f.is-error input { border-color: var(--champ); }
+.f.is-error input, .f.is-error select { border-color: var(--champ); }
 .sell .btn--blue { background: transparent; border-color: rgba(255, 255, 255, .6); }
 .sell .btn--blue::before, .modal .btn--blue::before { display: none; }
 .sell .btn--blue:hover { background: var(--white); border-color: var(--white); color: var(--navy); }

@@ -2,8 +2,8 @@
 
 O blog é alimentado por um servidor MCP que roda no próprio site. O Claude escreve, revisa e publica os artigos por ele, e as páginas ficam no ar na hora.
 
-- Lista: `https://radarfrentemar.vercel.app/blog` (com filtro por categoria e paginação)
-- Artigo: `https://radarfrentemar.vercel.app/blog/<slug>`
+- Lista: `https://radarfrentemar.com.br/blog` (com filtro por categoria e paginação)
+- Artigo: `https://radarfrentemar.com.br/blog/<slug>`
 - RSS: `/blog/rss.xml` · Sitemap com os artigos: `/sitemap.xml`
 - A home mostra os 3 últimos artigos publicados. Sem nenhum artigo, a seção some.
 
@@ -13,7 +13,7 @@ O blog é alimentado por um servidor MCP que roda no próprio site. O Claude esc
 |---|---|
 | `DATABASE_URL` | Conexão do Postgres (Neon) onde os posts ficam guardados. A tabela é criada sozinha no primeiro uso. |
 | `MCP_TOKEN` | Senha do MCP. Uma sequência longa e aleatória. Quem tiver o token consegue publicar no blog. |
-| `SITE_URL` (opcional) | Domínio final, ex.: `https://radarfrentemar.com.br`. Padrão: radarfrentemar.vercel.app. |
+| `SITE_URL` (opcional) | Domínio final, ex.: `https://radarfrentemar.com.br`. Padrão: radarfrentemar.com.br. |
 
 Depois de criar ou mudar variáveis, publique o site de novo.
 
@@ -22,12 +22,12 @@ Depois de criar ou mudar variáveis, publique o site de novo.
 **Claude (app, web ou celular):** Configurações → Conectores → Adicionar conector personalizado
 
 - Nome: `Blog Radar Frente-Mar`
-- URL: `https://radarfrentemar.vercel.app/mcp/<MCP_TOKEN>`
+- URL: `https://radarfrentemar.com.br/mcp/<MCP_TOKEN>`
 
 **Claude Code (terminal):**
 
 ```
-claude mcp add --transport http radar-blog https://radarfrentemar.vercel.app/api/mcp --header "Authorization: Bearer <MCP_TOKEN>"
+claude mcp add --transport http radar-blog https://radarfrentemar.com.br/api/mcp --header "Authorization: Bearer <MCP_TOKEN>"
 ```
 
 Não compartilhe a URL com o token: ela dá acesso de escrita ao blog.

@@ -6,7 +6,7 @@ const crypto = require('crypto');
 // Chave de prévia por post: abre só aquele rascunho, sem expor o token do MCP.
 const chavePrevia = (slug) => crypto.createHmac('sha256', process.env.MCP_TOKEN || 'local').update(`previa:${slug}`).digest('hex').slice(0, 20);
 
-const BASE = (process.env.SITE_URL || 'https://radarfrentemar.vercel.app').replace(/\/+$/, '');
+const BASE = (process.env.SITE_URL || 'https://radarfrentemar.com.br').replace(/\/+$/, '');
 const WA = 'https://wa.me/5547992884747';
 
 const abs = (u) => (!u ? `${BASE}/img/orla/og.jpg` : /^https?:\/\//.test(u) ? u : `${BASE}${u.startsWith('/') ? '' : '/'}${u}`);
