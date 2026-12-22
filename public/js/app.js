@@ -12,7 +12,7 @@
   const onScroll = () => header.classList.toggle('is-solid', window.scrollY > 60);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-  $('#burger').addEventListener('click', () => document.body.classList.toggle('menu-open'));
+  $('#burger').addEventListener('click', () => { const aberto = document.body.classList.toggle('menu-open'); document.getElementById('burger').setAttribute('aria-expanded', aberto); document.getElementById('burger').setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu'); });
   $$('#nav a').forEach((a) => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
 
   /* Projetos: uma seção por projeto */

@@ -42,7 +42,7 @@
 
   /* Comportamentos compartilhados */
   document.addEventListener('click', (e) => { if (e.target.closest('.noop')) e.preventDefault(); });
-  $('#burger').addEventListener('click', () => document.body.classList.toggle('menu-open'));
+  $('#burger').addEventListener('click', () => { const aberto = document.body.classList.toggle('menu-open'); document.getElementById('burger').setAttribute('aria-expanded', aberto); document.getElementById('burger').setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu'); });
   $$('#nav a').forEach((a) => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
 
   const io = new IntersectionObserver((ents) => ents.forEach((en) => {
