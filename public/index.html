@@ -387,9 +387,26 @@
             <button class="btn wiz__back" type="button" id="wiz-voltar" hidden>Voltar</button>
             <button class="btn btn--blue btn--block" type="submit"><span id="wiz-avancar">Continuar</span> <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-externo"/></svg></button>
           </div>
-          <a class="btn btn--light btn--block form__wa" id="form-wa" href="#" target="_blank" rel="noopener" data-track="whatsapp" data-loc="formulario" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Agilizar pelo WhatsApp</a>
           <p class="form__legal">Ao enviar, você concorda com o uso dos seus dados para retorno sobre o imóvel, conforme a <a href="/privacidade" target="_blank">Política de Privacidade</a>.</p>
         </form>
+        <div class="obrigado" id="obrigado" hidden tabindex="-1" aria-labelledby="obrigado-titulo">
+          <div class="obrigado__selo" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+          <p class="obrigado__eyebrow">Imóvel no radar</p>
+          <h2 class="obrigado__titulo" id="obrigado-titulo">Obrigado<span id="obrigado-nome"></span>.</h2>
+          <p class="obrigado__texto">Recebemos os dados <span id="obrigado-imovel">do seu imóvel</span>. Agora é com a gente.</p>
+          <ol class="obrigado__passos">
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ref"/></svg><span><b>Análise</b>Comparamos o seu imóvel com unidades do mesmo edifício.</span></li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pessoa"/></svg><span><b>Revisão humana</b>Esdras e Carol conferem tudo antes de falar com você.</span></li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span><b>Retorno</b>Pelo WhatsApp <strong id="obrigado-whats">informado</strong>.</span></li>
+          </ol>
+          <div class="obrigado__time">
+            <img src="/img/esdras-carol.jpg" alt="" width="48" height="48" loading="lazy" />
+            <p>Esdras Constantino e Caroline Moscon<br /><small>Corretores · CRECI-SC 76848 e 71995</small></p>
+          </div>
+          <a class="btn btn--light btn--block" id="form-wa" href="https://wa.me/5547992884747" target="_blank" rel="noopener" data-track="whatsapp" data-loc="obrigado"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Quer adiantar? Chame no WhatsApp</a>
+          <button class="obrigado__voltar" type="button" id="obrigado-voltar">Voltar ao site</button>
+          <p class="obrigado__aviso">Estimativa indicativa. Não substitui laudo, PTAM ou avaliação técnica formal.</p>
+        </div>
     </div>
   </dialog>
 

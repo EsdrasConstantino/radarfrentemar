@@ -142,9 +142,16 @@
   const modal = $('#form-modal');
   const abrir = $('#abrir-form');
   if (modal && abrir) {
-    const fechar = () => { modal.classList.remove('is-open'); setTimeout(() => modal.close(), 300); };
+    // Limpeza ao fechar feita aqui também: nem todo navegador dispara o evento "close" do pop-up.
+    const aoFechar = () => {
+      modal.classList.remove('is-open');
+      document.body.classList.remove('modal-open');
+      if (location.hash === '#avaliar') history.replaceState(null, '', location.pathname + location.search);
+    };
+    const fechar = () => { modal.classList.remove('is-open'); setTimeout(() => { if (modal.open) modal.close(); aoFechar(); }, 300); };
     const abrirModal = () => {
       if (modal.open) return;
+      modal.dispatchEvent(new Event('radar:abrir'));
       modal.showModal();
       window.radarTrack?.('form_open', { form_name: 'anunciar_imovel' });
       document.body.classList.add('modal-open');
@@ -161,8 +168,7 @@
     const abrirPeloEndereco = () => { if (location.hash === '#avaliar') abrirModal(); };
     window.addEventListener('hashchange', abrirPeloEndereco);
     setTimeout(abrirPeloEndereco);
-    modal.addEventListener('close', () => { if (location.hash === '#avaliar') history.replaceState(null, '', location.pathname + location.search); });
-    modal.addEventListener('close', () => { modal.classList.remove('is-open'); document.body.classList.remove('modal-open'); });
+    modal.addEventListener('close', aoFechar);
     modal.addEventListener('cancel', (e) => { e.preventDefault(); fechar(); });
     $('.modal__close', modal).addEventListener('click', fechar);
     modal.addEventListener('click', (e) => { if (e.target === modal) fechar(); });
@@ -267,7 +273,29 @@
     if (!toque || !e.target.matches('input, select')) return;
     setTimeout(() => mostrar(e.target, true), 300);
   });
-  $('#form-modal')?.addEventListener('close', () => { if (form.classList.contains('is-done')) { form.classList.remove('is-done'); waBtn.hidden = true; irPara(0); } });
+  // Agradecimento: personalizado com o nome, o edifício e o WhatsApp informados.
+  const painel = form.closest('.modal__panel');
+  const obrigado = $('#obrigado');
+  function agradecer(d) {
+    const nome = String(d.nome || '').trim().split(/\s+/)[0];
+    $('#obrigado-nome').textContent = nome ? `, ${nome}` : '';
+    $('#obrigado-imovel').textContent = d.edificio ? `do seu imóvel no ${d.edificio}` : 'do seu imóvel';
+    $('#obrigado-whats').textContent = d.whatsapp || 'informado';
+    const texto = ['Olá! Acabei de enviar os dados do meu imóvel pelo site do Radar.', d.edificio && `Edifício: ${d.edificio}`, d.nome && `Nome: ${d.nome}`].filter(Boolean).join('\n');
+    waBtn.href = `https://wa.me/5547992884747?text=${encodeURIComponent(texto)}`;
+    painel.classList.add('is-done');
+    obrigado.hidden = false;
+    painel.scrollTo({ top: 0 });
+    obrigado.focus({ preventScroll: true });
+  }
+  $('#obrigado-voltar').addEventListener('click', () => $('.modal__close', painel).click());
+  // Depois de um envio, abrir de novo começa um formulário novo.
+  $('#form-modal')?.addEventListener('radar:abrir', () => {
+    if (!painel.classList.contains('is-done')) return;
+    painel.classList.remove('is-done');
+    obrigado.hidden = true;
+    irPara(0);
+  });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     msg.className = 'form__msg';
@@ -275,7 +303,6 @@
     msg.textContent = '';
     if (etapa < etapas.length - 1) { irPara(etapa + 1); focar(); return; }
     const btn = form.querySelector('button[type=submit]');
-    waBtn.hidden = true;
     btn.disabled = true;
     try {
       const dados = Object.fromEntries(new FormData(form));
@@ -284,12 +311,7 @@
       if (!r.ok) { if (r.status === 422 && j.erro) { msg.textContent = j.erro; msg.classList.add('is-error'); return; } throw new Error(j.erro); }
       window.radarTrack?.('generate_lead', { form_name: 'anunciar_imovel', lead_id: j.protocolo, has_building: !!dados.edificio, has_price: !!dados.valor });
       form.reset();
-      form.classList.add('is-done');
-      msg.textContent = `Recebemos os dados do seu imóvel. Protocolo ${j.protocolo}. Retornamos pelo WhatsApp informado.`;
-      msg.classList.add('is-ok');
-      const texto = [`Olá! Enviei os dados do meu imóvel pelo site (protocolo ${j.protocolo}).`, `Nome: ${dados.nome}`, dados.edificio && `Edifício: ${dados.edificio}`, dados.valor && `Valor pretendido: ${dados.valor}`].filter(Boolean).join('\n');
-      waBtn.href = `https://wa.me/5547992884747?text=${encodeURIComponent(texto)}`;
-      waBtn.hidden = false;
+      agradecer(dados);
     } catch {
       window.radarTrack?.('form_error', { form_name: 'anunciar_imovel' });
       msg.textContent = 'O envio falhou. Tente novamente em alguns minutos.';

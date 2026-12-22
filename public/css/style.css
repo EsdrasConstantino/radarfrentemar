@@ -144,8 +144,6 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
 .wiz__back { flex: none; background: transparent; border-color: rgba(255, 255, 255, .25); color: var(--white); }
 .wiz__nav .btn--block { flex: 1 1 0; width: auto; min-width: 0; }
 .wiz__back[hidden], .step[hidden] { display: none; }
-.form.is-done .wiz, .form.is-done .step, .form.is-done .wiz__nav .btn, .form.is-done .form__legal { display: none; }
-.form.is-done .wiz__nav { position: static; margin: 0; padding: 0; border: 0; background: none; }
 .f { display: flex; flex-direction: column; gap: 4px; }
 .f--full { grid-column: 1 / -1; }
 .f span { font-size: 10px; line-height: 1.5; letter-spacing: .25em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
@@ -362,7 +360,6 @@ body.modal-open { overflow: hidden; }
   .wiz__nav .form__msg { font-size: 13px; }
   .modal .form__legal { order: 1; margin-top: auto; }
   .modal .wiz__nav { order: 2; }
-  .modal .form__wa { order: 3; }
   .form.is-last .wiz__nav { margin-top: 0; }
   body.teclado .wiz__nav { padding-bottom: 12px; }
 }
@@ -596,8 +593,45 @@ body:has(#cookie-banner) .whats-float { opacity: 0; pointer-events: none; }
 .team { row-gap: 40px; } .team .logos { margin-top: 0; }
 /* Formulário: campo-isca contra robôs e botão de WhatsApp após o envio */
 .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.form__wa { margin-top: 12px; }
-.form__wa[hidden] { display: none; }
+/* Agradecimento depois do envio */
+.modal__panel.is-done .modal__title, .modal__panel.is-done .form { display: none; }
+.obrigado { text-align: center; outline: none; }
+.obrigado[hidden] { display: none; }
+.obrigado__selo { width: 64px; height: 64px; margin: 0 auto 24px; }
+.obrigado__selo svg { width: 100%; height: 100%; fill: none; stroke: var(--champ); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.obrigado__selo circle { stroke-dasharray: 151; stroke-dashoffset: 151; animation: obrigado-traco .7s ease-out forwards; }
+.obrigado__selo path { stroke-dasharray: 36; stroke-dashoffset: 36; animation: obrigado-traco .4s .55s ease-out forwards; }
+@keyframes obrigado-traco { to { stroke-dashoffset: 0; } }
+.obrigado__eyebrow { margin: 0 0 12px; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--champ); }
+.obrigado__titulo { margin: 0 0 12px; font: 300 clamp(26px, 4vw, 36px)/1.15 var(--font); letter-spacing: .02em; text-wrap: balance; }
+.obrigado__texto { margin: 0 auto 32px; max-width: 440px; font-size: 15px; line-height: 1.6; color: rgba(255, 255, 255, .75); text-wrap: balance; }
+.obrigado__passos { display: grid; gap: 0; margin: 0 auto 28px; padding: 0; max-width: 460px; list-style: none; text-align: left; border-top: 1px solid rgba(255, 255, 255, .1); }
+.obrigado__passos li { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, .1); font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, .7); }
+.obrigado__passos .ic { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--champ); }
+.obrigado__passos b { display: block; font-weight: 500; color: var(--white); }
+.obrigado__passos strong { font-weight: 500; color: var(--white); white-space: nowrap; }
+.obrigado__time { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 auto 24px; text-align: left; font-size: 13px; line-height: 1.4; }
+.obrigado__time img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 1px solid var(--champ); }
+.obrigado__time p { margin: 0; }
+.obrigado__time small { font-size: 11px; color: rgba(255, 255, 255, .55); }
+.obrigado__voltar { display: block; margin: 14px auto 0; padding: 10px; border: 0; background: none; color: rgba(255, 255, 255, .7); font: 400 11px var(--font); letter-spacing: .2em; text-transform: uppercase; cursor: pointer; }
+.obrigado__voltar:hover { color: var(--champ); }
+.obrigado__aviso { margin: 16px 0 0; font-size: 11px; color: rgba(255, 255, 255, .4); }
+@media (max-width: 560px) {
+  .modal__panel.is-done { padding-top: 28px; padding-bottom: calc(16px + env(safe-area-inset-bottom)); overflow-y: auto; }
+  .obrigado { margin: auto 0; }
+  .obrigado__selo { width: 44px; height: 44px; margin-bottom: 12px; }
+  .obrigado__eyebrow { margin-bottom: 8px; }
+  .obrigado__titulo { margin-bottom: 8px; font-size: 26px; }
+  .obrigado__texto { margin-bottom: 16px; font-size: 14px; }
+  .obrigado__passos { margin-bottom: 16px; }
+  .obrigado__passos li { gap: 12px; padding: 9px 0; font-size: 13px; line-height: 1.4; }
+  .obrigado__time { margin-bottom: 14px; }
+  .obrigado__time img { width: 40px; height: 40px; }
+  .obrigado__voltar { margin-top: 6px; }
+  .obrigado__aviso { margin-top: 6px; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .obrigado__selo circle, .obrigado__selo path { animation: none; stroke-dashoffset: 0; } }
 /* Logos em dois grupos: parceiro oficial e especialistas */
 .team .logos { display: flex; justify-content: center; align-items: flex-start; gap: clamp(40px, 7vw, 96px); flex-wrap: wrap; }
 .logos__grupo { display: flex; flex-direction: column; align-items: center; gap: 16px; }
