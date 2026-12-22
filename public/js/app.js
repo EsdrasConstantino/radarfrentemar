@@ -149,6 +149,7 @@
       window.radarTrack?.('form_open', { form_name: 'anunciar_imovel' });
       document.body.classList.add('modal-open');
       requestAnimationFrame(() => modal.classList.add('is-open'));
+      if (!matchMedia('(pointer: coarse)').matches) setTimeout(() => modal.querySelector('.step:not([hidden]) input, .step:not([hidden]) select')?.focus());
     };
     abrir.addEventListener('click', abrirModal);
     // "Avaliar meu frente-mar" e o endereço /#avaliar abrem o mesmo formulário.
@@ -191,7 +192,12 @@
     msg.textContent = '';
     msg.className = 'form__msg';
   };
-  const focar = () => etapas[etapa].querySelector('input, select').focus();
+  // Com mouse, o cursor já vai para o primeiro campo. No celular, só volta ao topo da etapa, sem abrir o teclado sozinho.
+  const toque = matchMedia('(pointer: coarse)').matches;
+  const focar = () => {
+    form.closest('.modal__panel')?.scrollTo({ top: 0 });
+    if (!toque) etapas[etapa].querySelector('input, select').focus({ preventScroll: true });
+  };
   voltar.addEventListener('click', () => { irPara(etapa - 1); focar(); });
   const etapaValida = () => {
     const ruins = [...etapas[etapa].querySelectorAll('input, select')].filter((el) => {
@@ -203,6 +209,7 @@
     msg.textContent = 'Confira os campos destacados.';
     msg.className = 'form__msg is-error';
     ruins[0].focus();
+    ruins[0].closest('.f').scrollIntoView({ block: 'center', behavior: 'smooth' });
     return false;
   };
   $('#form-modal')?.addEventListener('close', () => { if (form.classList.contains('is-done')) { form.classList.remove('is-done'); waBtn.hidden = true; irPara(0); } });
