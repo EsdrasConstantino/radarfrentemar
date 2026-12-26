@@ -6,16 +6,60 @@
   node_bundler = "esbuild"
   included_files = ["api/_lib/dados/**"]
 
-# Endereço antigo da avaliação: abre o formulário do site
+# Radar Avalia 2.0: aplicação separada no mesmo domínio público; rotas exatas para não interferir no blog, leads e SEO.
 [[redirects]]
   from = "/avalia"
-  to = "/#avaliar"
+  to = "https://radar-frente-mar-avalia.netlify.app/avalia"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/avalia/admin"
+  to = "https://radar-frente-mar-estimativa-prototipo.dras.chatgpt.site/"
   status = 302
+  force = true
 
 [[redirects]]
   from = "/avalia/*"
-  to = "/#avaliar"
+  to = "/avalia"
   status = 302
+  force = true
+
+[[redirects]]
+  from = "/avalia.js"
+  to = "https://radar-frente-mar-avalia.netlify.app/avalia.js"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/contrato.mjs"
+  to = "https://radar-frente-mar-avalia.netlify.app/contrato.mjs"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/radar-brand.css"
+  to = "https://radar-frente-mar-avalia.netlify.app/radar-brand.css"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/esdras-carol.png"
+  to = "https://radar-frente-mar-avalia.netlify.app/esdras-carol.png"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/pedido"
+  to = "https://radar-frente-mar-avalia.netlify.app/.netlify/functions/pedido"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/predios"
+  to = "https://radar-frente-mar-avalia.netlify.app/.netlify/functions/predios"
+  status = 200
+  force = true
 
 # Páginas de projeto sem arquivo pré-gerado caem no modelo
 [[redirects]]
