@@ -78,16 +78,28 @@ function response(res,code,body){
   res.end('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Radar SEO</title><main><h1>Radar SEO</h1>'+body+'</main></html>');
 }
 function cookie(res,v){res.setHeader('Set-Cookie',COOKIE+'='+v+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age='+(v?600:0));}
+// Acesso de configuração de uso único, separado do token permanente do MCP.
+async function setupAuthorized(candidate) {
+  if (same(candidate,env('MCP_TOKEN'))) return true;
+  // SHA-256 de código aleatório de 80 bits; válido por 20 minutos e consumido atomicamente.
+  candidate = String(candidate).trim().toUpperCase().replace(/-/g,'');
+  const digest = '6319a4fb2ea461dcbec2ddd833cf068f770f635f25f7cf90aa663a0bac5b121a', expiry = 1798288430244;
+  if (!digest || !/^[A-HJ-NP-Z2-9]{16}$/.test(candidate) || Number(expiry)<Date.now() || !Number.isFinite(Number(expiry)) || !same(hash(candidate).toString('hex'),digest)) return false;
+  const db=sql();
+  await db.query('CREATE TABLE IF NOT EXISTS radar_gsc_setup_used (digest text PRIMARY KEY, used_at timestamptz NOT NULL DEFAULT now())');
+  const rows=await db.query('INSERT INTO radar_gsc_setup_used(digest) VALUES($1) ON CONFLICT DO NOTHING RETURNING digest',[digest]);
+  return rows.length===1;
+}
 async function handler(req,res){
   res.setHeader('Cache-Control','no-store');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Robots-Tag','noindex, nofollow');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Content-Security-Policy',"default-src 'none'; form-action 'self' https://accounts.google.com; frame-ancestors 'none'; base-uri 'none'");
   const u=new URL(req.url,BASE);
   try{
     settings();
     if(u.pathname===ROOT+'/start' && req.method==='GET'){
-      return response(res,200,'<p>Conectar a propriedade do Radar ao Google Search Console, somente leitura.</p><form action="'+ROOT+'/start" method="post"><label>Token privado do MCP do Radar <input type="password" name="token" required autocomplete="off"></label><button>Autorizar no Google</button></form>');
+      return response(res,200,'<p>Conectar a propriedade do Radar ao Google Search Console, somente leitura.</p><form action="'+ROOT+'/start" method="post"><label>Código temporário ou token privado do MCP do Radar <input type="password" name="token" required autocomplete="off"></label><button>Autorizar no Google</button></form>');
     }
     if(u.pathname===ROOT+'/start' && req.method==='POST'){
-      if(req.headers.origin!==BASE || typeof req.body!=='string' || req.body.length>4096 || !same(new URLSearchParams(req.body).get('token')||'',env('MCP_TOKEN'))) return response(res,403,'<p>Acesso não autorizado.</p>');
+      if(req.headers.origin!==BASE || typeof req.body!=='string' || req.body.length>4096 || !(await setupAuthorized(new URLSearchParams(req.body).get('token')||''))) return response(res,403,'<p>Acesso não autorizado.</p>');
       const state=random(), verifier=random();
       cookie(res,seal(JSON.stringify({state,verifier,expiry:Date.now()+600000}),'state'));
       const q=new URLSearchParams({client_id:settings().id,redirect_uri:REDIRECT,response_type:'code',scope:SCOPE,access_type:'offline',prompt:'consent',state,code_challenge:b64(hash(verifier)),code_challenge_method:'S256'});
