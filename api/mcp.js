@@ -2,6 +2,7 @@
 // Endereço: https://<site>/api/mcp  (ou /mcp/<token>)
 // Autenticação: variável MCP_TOKEN. Aceita "Authorization: Bearer <token>", ?key=<token> ou /mcp/<token>.
 const store = require('./_lib/store');
+const gsc = require('./_lib/search-console');
 const leads = require('./_lib/leads');
 const { GUIA, CATEGORIAS, IMAGENS } = require('./_lib/guia');
 const { BASE, chavePrevia } = require('./_lib/layout');
@@ -29,6 +30,10 @@ const camposPost = {
 };
 
 const TOOLS = [
+  { name: 'seo_status', description: 'Verifica a conexão autorizada do Google Search Console do Radar.', inputSchema: {type:'object',properties:{}}, annotations:{readOnlyHint:true} },
+  { name: 'seo_desempenho', description: 'Consulta dados finais de busca orgânica do Radar por período, consulta, página ou dispositivo.', inputSchema: {type:'object',properties:{inicio:{type:'string'},fim:{type:'string'},dimensoes:{type:'array',items:{type:'string',enum:['query','page','date','device','country']}},limite:{type:'integer',minimum:1,maximum:250}},required:['inicio','fim']}, annotations:{readOnlyHint:true} },
+  { name: 'seo_inspecionar_url', description: 'Consulta status no índice do Google; não solicita indexação.', inputSchema:{type:'object',properties:{url:{type:'string'}},required:['url']},annotations:{readOnlyHint:true} },
+  { name: 'seo_sitemaps', description: 'Consulta os sitemaps do Radar no Google.', inputSchema:{type:'object',properties:{}},annotations:{readOnlyHint:true} },
   {
     name: 'guia_editorial',
     title: 'Guia editorial',
@@ -136,6 +141,10 @@ const avisos = (a) => {
 
 async function chamar(nome, a = {}) {
   switch (nome) {
+    case 'seo_status': return { dados: await gsc.status() };
+    case 'seo_desempenho': return { dados: await gsc.analytics(a) };
+    case 'seo_inspecionar_url': return { dados: await gsc.inspect(a) };
+    case 'seo_sitemaps': return { dados: await gsc.sitemaps() };
     case 'guia_editorial':
       return { texto: `${GUIA}\nBackend atual: ${store.backend}. Site: ${BASE}` };
     case 'listar_leads':
