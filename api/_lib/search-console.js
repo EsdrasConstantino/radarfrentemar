@@ -83,7 +83,7 @@ async function setupAuthorized(candidate) {
   if (same(candidate,env('MCP_TOKEN'))) return true;
   // SHA-256 de código aleatório de 80 bits; válido por 20 minutos e consumido atomicamente.
   candidate = String(candidate).trim().toUpperCase().replace(/-/g,'');
-  const digest = '6319a4fb2ea461dcbec2ddd833cf068f770f635f25f7cf90aa663a0bac5b121a', expiry = 1798288430244;
+  const digest = '65e1d719986ee11238945c1f147b41629cd7e449064cc637d4c0ff516bc47ec4', expiry = 1798289133033;
   if (!digest || !/^[A-HJ-NP-Z2-9]{16}$/.test(candidate) || Number(expiry)<Date.now() || !Number.isFinite(Number(expiry)) || !same(hash(candidate).toString('hex'),digest)) return false;
   const db=sql();
   await db.query('CREATE TABLE IF NOT EXISTS radar_gsc_setup_used (digest text PRIMARY KEY, used_at timestamptz NOT NULL DEFAULT now())');
