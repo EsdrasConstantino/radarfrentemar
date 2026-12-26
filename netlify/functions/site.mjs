@@ -4,6 +4,7 @@ import posts from '../../api/posts.js';
 import rss from '../../api/rss.js';
 import sitemap from '../../api/sitemap.js';
 import mcp from '../../api/mcp.js';
+import gsc from '../../api/_lib/search-console.js';
 import llms from '../../api/llms.js';
 import anuncios from '../../api/anuncios.js';
 import leads from '../../api/leads.js';
@@ -12,6 +13,7 @@ import "@neondatabase/serverless"; // garante o driver do banco no pacote
 process.env.PRODUCAO = '1';
 
 function rota(p) {
+  if (p === '/api/search-console/oauth/start' || p === '/api/search-console/oauth/callback') return gsc.handler;
   if (p === '/api/anuncios') return anuncios;
   if (p === '/leads' || p === '/api/leads') return leads;
   if (p === '/blog/rss.xml' || p === '/api/rss') return rss;
