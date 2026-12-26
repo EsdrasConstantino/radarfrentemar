@@ -96,10 +96,15 @@ async function handler(req,res){
   try{
     settings();
     if(u.pathname===ROOT+'/start' && req.method==='GET'){
+      // Formulários POST precisam preservar a origem do mesmo domínio.
+      res.setHeader('Referrer-Policy','same-origin');
       return response(res,200,'<p>Conectar a propriedade do Radar ao Google Search Console, somente leitura.</p><form action="'+ROOT+'/start" method="post"><label>Código temporário ou token privado do MCP do Radar <input type="password" name="token" required autocomplete="off"></label><button>Autorizar no Google</button></form>');
     }
     if(u.pathname===ROOT+'/start' && req.method==='POST'){
-      if(req.headers.origin!==BASE || typeof req.body!=='string' || req.body.length>4096 || !(await setupAuthorized(new URLSearchParams(req.body).get('token')||''))) return response(res,403,'<p>Acesso não autorizado.</p>');
+      const origin=req.headers.origin;
+      const originOK=origin===BASE || ((!origin || origin==='null') && req.headers['sec-fetch-site']==='same-origin');
+      if(!originOK) return response(res,403,'<p>Origem do formulário inválida. Atualize a página do Radar SEO e tente novamente.</p>');
+      if(typeof req.body!=='string' || req.body.length>4096 || !(await setupAuthorized(new URLSearchParams(req.body).get('token')||''))) return response(res,403,'<p>Código inválido, expirado ou já utilizado.</p>');
       const state=random(), verifier=random();
       cookie(res,seal(JSON.stringify({state,verifier,expiry:Date.now()+600000}),'state'));
       const q=new URLSearchParams({client_id:settings().id,redirect_uri:REDIRECT,response_type:'code',scope:SCOPE,access_type:'offline',prompt:'consent',state,code_challenge:b64(hash(verifier)),code_challenge_method:'S256'});
